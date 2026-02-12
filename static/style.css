@@ -1,0 +1,268 @@
+:root {
+    --bg-dark: #121212;
+    --sidebar-bg: #1e1e1e;
+    --accent: #0078d4;
+    --text-color: #e0e0e0;
+    --border-color: #333;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+}
+
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+#sidebar-left,
+#sidebar-right {
+    width: 250px;
+    height: 100%;
+    background-color: var(--sidebar-bg);
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+#sidebar-left {
+    border-right: 1px solid var(--border-color);
+}
+
+#sidebar-right {
+    border-left: 1px solid var(--border-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1,
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: white;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tab-controls {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #333;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.spawn-btn.sm {
+    padding: 8px;
+    font-size: 0.75rem;
+    justify-content: center;
+}
+
+.boolean-ops {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.op-btn {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #eee;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.op-btn:hover {
+    border-color: var(--accent);
+}
+
+.modeling-info {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 15px;
+    line-height: 1.4;
+}
+
+h2 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.item-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.spawn-btn {
+    background-color: #252525;
+    border: 1px solid #333;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.spawn-btn:hover {
+    background-color: #333;
+    border-color: var(--accent);
+}
+
+.spawn-btn .icon {
+    font-size: 1.2rem;
+}
+
+.spawn-btn .label {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.viewport-controls,
+.usage-tips {
+    margin-top: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+}
+
+h3 {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.ui-btn {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 5px;
+    background: #252525;
+    border: 1px solid #333;
+    color: #aaa;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+.ui-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.usage-tips {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.usage-tips ul {
+    padding-left: 15px;
+    margin: 5px 0;
+}
+
+/* Property Panel */
+.prop-group {
+    margin-bottom: 20px;
+}
+
+.prop-group label {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    align-items: center;
+}
+
+.input-row span {
+    font-size: 0.7rem;
+    color: #555;
+    width: 10px;
+}
+
+input[type="number"] {
+    background: #121212;
+    border: 1px solid #333;
+    color: white;
+    padding: 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+.danger-btn {
+    width: 100%;
+    padding: 10px;
+    background: #442222;
+    color: #ffaaaa;
+    border: 1px solid #663333;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.danger-btn:hover {
+    background: #662222;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+}

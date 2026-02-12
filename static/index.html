@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity 3D Interior Designer</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "three-bvh-csg": "https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.17/+esm"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="ui-container">
+        <aside id="sidebar-left">
+            <div class="tab-controls">
+                <button id="tab-catalog" class="tab-btn active">Catalog</button>
+                <button id="tab-modeling" class="tab-btn">Modeling</button>
+            </div>
+
+            <div id="panel-catalog" class="side-panel">
+                <div class="item-list">
+                    <button class="spawn-btn" data-type="sofa" title="Add Sofa">
+                        <span class="icon">🛋️</span>
+                        <span class="label">Sofa</span>
+                    </button>
+                    <button class="spawn-btn" data-type="table" title="Add Table">
+                        <span class="icon">🍱</span>
+                        <span class="label">Table</span>
+                    </button>
+                    <button class="spawn-btn" data-type="chair" title="Add Chair">
+                        <span class="icon">🪑</span>
+                        <span class="label">Chair</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="panel-modeling" class="side-panel hidden">
+                <div class="primitive-list">
+                    <h3>Primitives</h3>
+                    <div class="grid-2">
+                        <button class="spawn-btn sm" data-type="box">Box</button>
+                        <button class="spawn-btn sm" data-type="sphere">Sphere</button>
+                        <button class="spawn-btn sm" data-type="cylinder">Cylinder</button>
+                        <button class="spawn-btn sm" data-type="cone">Cone</button>
+                    </div>
+                </div>
+
+                <div class="boolean-ops">
+                    <h3>Boolean Ops (Select 2)</h3>
+                    <button id="btn-union" class="ui-btn op-btn">Union (Join)</button>
+                    <button id="btn-subtract" class="ui-btn op-btn">Subtract (A - B)</button>
+                    <button id="btn-intersect" class="ui-btn op-btn">Intersect</button>
+                </div>
+                <div class="modeling-info">
+                    <p><em>Select two objects to perform operations. The first selected is A, the second is B.</em></p>
+                </div>
+            </div>
+
+            <div class="viewport-controls">
+                <h3>Viewports</h3>
+                <button id="view-top" class="ui-btn">Top (2D)</button>
+                <button id="view-front" class="ui-btn">Front</button>
+                <button id="view-persp" class="ui-btn active">Perspective</button>
+            </div>
+
+            <div class="usage-tips">
+                <p><strong>Keys:</strong></p>
+                <ul>
+                    <li><em>W</em>: Translate</li>
+                    <li><em>E</em>: Rotate</li>
+                    <li><em>R</em>: Scale</li>
+                    <li><em>Del</em>: Remove</li>
+                </ul>
+            </div>
+        </aside>
+
+        <aside id="sidebar-right" class="property-panel hidden">
+            <h2>Inspector</h2>
+            <div class="prop-group">
+                <label>Position</label>
+                <div class="input-row">
+                    <span>X</span><input type="number" id="prop-pos-x" step="0.1">
+                    <span>Y</span><input type="number" id="prop-pos-y" step="0.1">
+                    <span>Z</span><input type="number" id="prop-pos-z" step="0.1">
+                </div>
+            </div>
+            <div class="prop-group">
+                <label>Rotation (Deg)</label>
+                <div class="input-row">
+                    <span>Y</span><input type="number" id="prop-rot-y" step="15">
+                </div>
+            </div>
+            <div class="prop-group">
+                <label>Scale</label>
+                <div class="input-row">
+                    <span>X</span><input type="number" id="prop-scale-x" step="0.1">
+                    <span>Y</span><input type="number" id="prop-scale-y" step="0.1">
+                    <span>Z</span><input type="number" id="prop-scale-z" step="0.1">
+                </div>
+            </div>
+            <div class="item-actions">
+                <button id="btn-delete" class="danger-btn">Delete Object</button>
+            </div>
+        </aside>
+    </div>
+    <div id="canvas-container"></div>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
